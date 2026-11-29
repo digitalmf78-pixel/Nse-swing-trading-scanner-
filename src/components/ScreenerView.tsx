@@ -533,8 +533,8 @@ export const ScreenerView: React.FC<ScreenerViewProps> = ({
           {[
             {
               key: 'SWING_T1' as const,
-              label: '1. Best Swing Breakout (T1 Ready)',
-              desc: 'Delivery A/B + EMA21 + RVOL > 1.5x',
+              label: '1. Best Swing Momentum (T1)',
+              desc: 'Delivery A/B + EMA21>EMA44 + delivery expansion + RVOL > 1.5x',
             },
             {
               key: 'UTURN_READY' as const,
@@ -861,17 +861,17 @@ export const ScreenerView: React.FC<ScreenerViewProps> = ({
                 {
                   key: 'TIER_1_READY',
                   label: 'T1 Ready',
-                  tip: 'Breakout Ready: Liq>=1.5Cr + Deliv A/B + EMA21 + DelivQty>=1.2x + RVOL>1.5x + Green + RSI 45-78',
+                  tip: 'Momentum Confirmed: Liq>=1.5Cr + Deliv A/B + EMA21>EMA44 + Close>EMA21 + DelivQty>=1.2x + RVOL>1.5x + Green + RSI 45-78; resistance break not tested',
                 },
                 {
                   key: 'TIER_2_ACCUMULATION',
                   label: 'T2 Accum',
-                  tip: 'Accumulation Watch: Liq>=1.5Cr + Deliv A/B + EMA21 + DelivQty>=1.2x (waiting for RVOL>1.5x breakout)',
+                  tip: 'Accumulation Watch: Liq>=1.5Cr + Deliv A/B + EMA21 + DelivQty>=1.2x (waiting for high RVOL, green close and RSI confirmation)',
                 },
                 {
                   key: 'TIER_3_RVOL_WATCH',
                   label: 'T3 RVOL',
-                  tip: 'Early Volume Mover: Liq>=1.5Cr + RVOL>1.5x + Green close (without Deliv A/B / EMA21)',
+                  tip: 'High RVOL Watch: Liq>=1.5Cr + 30D Delivery A/B + RVOL>1.5x + Green close; T1/T2 EMA trend or delivery-quantity alignment incomplete',
                 },
               ].map((opt) => (
                 <button
@@ -1582,11 +1582,11 @@ export const ScreenerView: React.FC<ScreenerViewProps> = ({
                         <span
                           title={
                             row.swingTier === 'TIER_1_READY'
-                              ? 'T1_READY: Liq + Deliv A/B + EMA21 + DelivQty>=1.2x + RVOL>1.5x + Green + RSI 45-78'
+                              ? 'T1_READY: Liq + Deliv A/B + EMA21>EMA44 + Close>EMA21 + DelivQty>=1.2x + RVOL>1.5x + Green + RSI 45-78'
                               : row.swingTier === 'TIER_2_ACCUMULATION'
-                                ? 'T2_ACCUM: Liq + Deliv A/B + EMA21 + DelivQty>=1.2x (Waiting for RVOL breakout)'
+                                ? 'T2_ACCUM: Liq + Deliv A/B + EMA21>EMA44 + Close>EMA21 + DelivQty>=1.2x (Waiting for high RVOL, green close and RSI confirmation)'
                                 : row.swingTier === 'TIER_3_RVOL_WATCH'
-                                  ? 'T3_RVOL: Liq + RVOL>1.5x + Green (No Deliv A/B or EMA21 yet)'
+                                  ? 'T3_RVOL: Liq + Deliv A/B + RVOL>1.5x + Green; EMA21/EMA44 trend alignment or delivery quantity expansion incomplete'
                                   : 'Does not meet T1/T2/T3 swing criteria'
                           }
                           className={

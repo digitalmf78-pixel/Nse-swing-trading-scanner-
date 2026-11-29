@@ -55,28 +55,36 @@ export function parseMainboardSymbols(csvText) {
 }
 
 export function calculateDeliveryCycles(deliveryBySession, threshold = 60, minimumPasses = 5) {
-  const values = Array.isArray(deliveryBySession) ? deliveryBySession : [];
-  let rolling5dPassCount = 0;
-  for (let i = 4; i < values.length; i += 1) {
-    const window = values.slice(i - 4, i + 1).map(raw => raw === null || raw === undefined || raw === '' ? Number.NaN : Number(raw));
-    if (window.length === 5 && window.every(Number.isFinite)) {
-      const average = window.reduce((sum, value) => sum + value, 0) / 5;
-      if (average >= threshold) rolling5dPassCount += 1;
-    }
+  if (!Number.isFinite(threshold) || threshold < 0 || threshold > 100 ||
+      !Number.isInteger(minimumPasses) || minimumPasses < 1) {
+    return { rolling5dPassCount: 0, dailyPassCount: 0, cycleA: false, cycleB: false, deliveryCyclePass: false };
   }
-  const dailyPassCount = values.reduce((count, raw) => {
-    const value = raw === null || raw === undefined || raw === '' ? Number.NaN : Number(raw);
-    return count + (Number.isFinite(value) && value >= threshold ? 1 : 0);
-  }, 0);
+  const values = Array.isArray(deliveryBySession) ? deliveryBySession : [];
+  const normalized = values.map(raw => {
+    if (raw === null || raw === undefined || raw === '') return null;
+    const value = Number(raw);
+    return Number.isFinite(value) && value >= 0 && value <= 100 ? value : null;
+  });
+
+  // Cycle A is the current consecutive run of qualifying rolling 5-session
+  // averages. A failed or incomplete window resets the run, matching scanner logic.
+  let rolling5dPassCount = 0;
+  for (let i = 4; i < normalized.length; i += 1) {
+    const window = normalized.slice(i - 4, i + 1);
+    const average = window.every(value => value !== null)
+      ? window.reduce((sum, value) => sum + value, 0) / 5
+      : null;
+    if (average !== null && average >= threshold) rolling5dPassCount += 1;
+    else rolling5dPassCount = 0;
+  }
+
+  const dailyPassCount = normalized.reduce(
+    (count, value) => count + (value !== null && value >= threshold ? 1 : 0),
+    0
+  );
   const cycleA = rolling5dPassCount >= minimumPasses;
   const cycleB = dailyPassCount >= minimumPasses;
-  return {
-    rolling5dPassCount,
-    dailyPassCount,
-    cycleA,
-    cycleB,
-    deliveryCyclePass: cycleA || cycleB
-  };
+  return { rolling5dPassCount, dailyPassCount, cycleA, cycleB, deliveryCyclePass: cycleA || cycleB };
 }
 
 
