@@ -73,7 +73,9 @@ jobs:
         run: npm run test:stock-selection
 
       - name: Validate cached 30-day NSE delivery A/B universe
+        shell: bash
         run: |
+          set -o pipefail
           mkdir -p validation-artifact
           npm run validate:stock-selection-data | tee validation-artifact/stock-selection-data-report.json
 
