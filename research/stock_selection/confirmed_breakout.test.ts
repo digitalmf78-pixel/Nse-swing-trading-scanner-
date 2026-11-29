@@ -8,7 +8,7 @@ function makeBars(count: number): BreakoutBar[] {
   }));
 }
 
-test('confirms close above prior high with green candle and volume expansion', () => {
+test('confirms close above the full prior 252-session high with green candle and volume expansion', () => {
   const bars = makeBars(252);
   bars.push({ open: 100.2, high: 102, low: 100, close: 101, volume: 1601 });
   assert.equal(isConfirmedResistanceBreakout(bars), true);
@@ -32,9 +32,13 @@ test('rejects a red candle even when it trades above resistance on high volume',
   assert.equal(isConfirmedResistanceBreakout(bars), false);
 });
 
-test('requires at least 20 prior sessions for the volume baseline', () => {
-  const bars = makeBars(20);
+test('fails closed with only 251 prior sessions, even when the 20-session volume baseline exists', () => {
+  const bars = makeBars(251);
   bars.push({ open: 100.2, high: 102, low: 100, close: 101, volume: 2000 });
-  assert.equal(isConfirmedResistanceBreakout(bars), true);
-  assert.equal(isConfirmedResistanceBreakout(bars.slice(0, 20)), false);
+  assert.equal(isConfirmedResistanceBreakout(bars), false);
+});
+
+test('requires the latest completed candle in addition to 252 prior sessions', () => {
+  const bars = makeBars(252);
+  assert.equal(isConfirmedResistanceBreakout(bars), false);
 });
