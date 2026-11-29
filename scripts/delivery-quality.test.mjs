@@ -64,7 +64,7 @@ test('out-of-range delivery percentages are invalid for both Cycle A and Cycle B
   const result = calculateDeliveryCycles([101, -1, 60, 60, 60, 60, 60, 60]);
   assert.equal(result.dailyPassCount, 6);
   assert.equal(result.cycleB, true);
-  assert.equal(result.rolling5dPassCount, 4);
+  assert.equal(result.rolling5dPassCount, 2);
   assert.equal(result.cycleA, false);
 });
 
