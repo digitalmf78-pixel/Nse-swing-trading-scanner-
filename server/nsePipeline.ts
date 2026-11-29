@@ -2849,7 +2849,10 @@ class NsePipelineEngine {
 
   public getLatestSessionRefIso(): string {
     this.ensureLoaded();
-    return this.getAuditRefDateIso();
+    // Return the latest actual NSE EOD session in the loaded Bhavcopy cache.
+    // Audit reference dates may intentionally use today's IST date on weekends
+    // and holidays, so they must not be used as a market-data session identifier.
+    return this.latestSessionDate;
   }
 
   public getAllScreenerRows(): ScreenerRow[] {
