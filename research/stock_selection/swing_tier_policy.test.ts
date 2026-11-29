@@ -27,6 +27,11 @@ test('Cycle A resets on missing or invalid delivery observations', () => {
   assert.equal(countConsecutiveQualifyingRolling5SessionWindows([60, 60, 60, 60, -1, 60, 60, 60, 60, 60]), 1);
 });
 
+test('Cycle A reports only the current trailing streak, not an earlier longest streak', () => {
+  const values = [...Array(13).fill(60), 40, ...Array(5).fill(60)];
+  assert.equal(countConsecutiveQualifyingRolling5SessionWindows(values), 1);
+});
+
 test('Cycle A rejects invalid thresholds outside the delivery percentage range', () => {
   assert.equal(countConsecutiveQualifyingRolling5SessionWindows(Array(9).fill(60), -1), 0);
   assert.equal(countConsecutiveQualifyingRolling5SessionWindows(Array(9).fill(60), 101), 0);
