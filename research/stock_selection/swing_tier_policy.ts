@@ -27,7 +27,6 @@ export function countConsecutiveQualifyingRolling5SessionWindows(
 ): number {
   if (!Number.isFinite(threshold) || threshold < 0 || threshold > 100) return 0;
   let currentRun = 0;
-  let longestRun = 0;
 
   for (let end = 4; end < deliveryPercentages.length; end += 1) {
     const window = deliveryPercentages.slice(end - 4, end + 1);
@@ -40,13 +39,12 @@ export function countConsecutiveQualifyingRolling5SessionWindows(
 
     if (average !== null && average >= threshold) {
       currentRun += 1;
-      longestRun = Math.max(longestRun, currentRun);
     } else {
       currentRun = 0;
     }
   }
 
-  return longestRun;
+  return currentRun;
 }
 
 /**
