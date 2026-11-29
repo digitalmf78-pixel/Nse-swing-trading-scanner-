@@ -68,9 +68,10 @@ export function qualifiesIpoShortHistoryProvisional(
 }
 
 /**
- * T1 = fully confirmed breakout; T2 = aligned accumulation with delivery
- * expansion, awaiting breakout confirmation; T3 = liquid high-RVOL green
- * mover that has not met the stronger T1/T2 alignment.
+ * T1 = high-RVOL trend/momentum confirmation; this rule does not test a
+ * resistance break, so it must not be described as a confirmed price breakout.
+ * T2 = aligned accumulation with delivery expansion, awaiting stronger
+ * momentum confirmation; T3 = liquid high-RVOL green mover without T1/T2 alignment.
  */
 export function classifySwingTier(input: SwingTierInputs): SwingTierDecision {
   if (!input.liquidityPass || !input.deliveryQualified) return 'NONE';
