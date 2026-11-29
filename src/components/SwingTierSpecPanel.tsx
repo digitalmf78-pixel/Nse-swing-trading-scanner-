@@ -58,7 +58,7 @@ export const SwingTierSpecPanel: React.FC<SwingTierSpecPanelProps> = ({
           </span>
           <span className="text-slate-400 hidden sm:inline">·</span>
           <span className="text-[11px] text-slate-600 font-mono">
-            <span className="text-emerald-700 font-semibold">T1</span> = Breakout Ready ·{' '}
+            <span className="text-emerald-700 font-semibold">T1</span> = High-RVOL Confirmed ·{' '}
             <span className="text-blue-700 font-semibold">T2</span> = Accumulation Watch ·{' '}
             <span className="text-amber-700 font-semibold">T3</span> = High RVOL Mover
           </span>
@@ -135,7 +135,7 @@ export const SwingTierSpecPanel: React.FC<SwingTierSpecPanelProps> = ({
                 </span>
               </div>
               <p className="text-[11px] text-slate-700 leading-relaxed">
-                <strong>Matlab:</strong> Institutional delivery accumulation bhi ho chuki hai AUR aaj volume breakout + green candle + momentum confirm ho gaya hai. Sabse strong swing setup.
+                <strong>Matlab:</strong> Delivery A/B, EMA trend alignment, delivery quantity expansion, high RVOL, green close aur RSI range confirm hain. Yeh momentum-confirmed setup hai; resistance breakout alag se verify karna hoga.
               </p>
               <ul className="space-y-1 text-[11px] font-mono text-slate-700 list-disc list-inside tabular-nums">
                 <li>20D Avg Turnover &gt;= ₹1.5 Cr (Liquid)</li>
@@ -159,7 +159,7 @@ export const SwingTierSpecPanel: React.FC<SwingTierSpecPanelProps> = ({
                 </span>
               </div>
               <p className="text-[11px] text-slate-700 leading-relaxed">
-                <strong>Matlab:</strong> Delivery A/B ke saath EMA21 aur EMA44 trend alignment + delivery quantity expansion dikh raha hai. Abhi complete breakout confirmation (RVOL, green close aur RSI range) nahi mila hai.
+                <strong>Matlab:</strong> Delivery A/B ke saath EMA21 aur EMA44 trend alignment + delivery quantity expansion dikh raha hai. Abhi high-RVOL, green-close aur RSI momentum confirmation poora nahi hua hai.
               </p>
               <ul className="space-y-1 text-[11px] font-mono text-slate-700 list-disc list-inside tabular-nums">
                 <li>20D Avg Turnover &gt;= ₹1.5 Cr (Liquid)</li>
