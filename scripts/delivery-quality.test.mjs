@@ -37,10 +37,14 @@ test('CSV parser preserves quoted commas and escaped quotes', () => {
   ]);
 });
 
-test('30-day Cycle A counts qualifying rolling five-session averages', () => {
-  const result = calculateDeliveryCycles([60, 62, 61, 59, 58, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69]);
-  assert.equal(result.rolling5dPassCount, 10);
-  assert.equal(result.cycleA, true);
+test('Cycle A counts only the current consecutive run of qualifying rolling five-session averages', () => {
+  const uninterrupted = calculateDeliveryCycles(Array(15).fill(60));
+  assert.equal(uninterrupted.rolling5dPassCount, 11);
+  assert.equal(uninterrupted.cycleA, true);
+
+  const broken = calculateDeliveryCycles([...Array(13).fill(60), 40, ...Array(5).fill(60)]);
+  assert.equal(broken.rolling5dPassCount, 1);
+  assert.equal(broken.cycleA, false);
 });
 test('30-day Cycle B counts qualifying individual sessions independently', () => {
   const result = calculateDeliveryCycles([60, 59, 61, 40, 62, 30, 63, 20, 64]);
@@ -56,6 +60,14 @@ test('exactly 60 qualifies and missing values fail rolling windows', () => {
   assert.equal(result.cycleA, false);
   assert.equal(result.cycleB, true);
 });
+test('out-of-range delivery percentages are invalid for both Cycle A and Cycle B', () => {
+  const result = calculateDeliveryCycles([101, -1, 60, 60, 60, 60, 60, 60]);
+  assert.equal(result.dailyPassCount, 6);
+  assert.equal(result.cycleB, true);
+  assert.equal(result.rolling5dPassCount, 4);
+  assert.equal(result.cycleA, false);
+});
+
 test('Cycle A and Cycle B both fail when neither threshold is met', () => {
   const result = calculateDeliveryCycles([59, 59, 59, 59, 59, 59, 59, 59, 59]);
   assert.equal(result.cycleA, false);
