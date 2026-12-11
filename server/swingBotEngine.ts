@@ -17,6 +17,7 @@ import type {
   ScreenerRow,
 } from '../src/types/trading.ts';
 import { nsePipeline } from './nsePipeline.ts';
+import { isConfirmedResistanceBreakout } from '../research/stock_selection/confirmed_breakout.ts';
 import { classifyMarketCap, toIstDateIso } from './liveFetcher.ts';
 import { getOpenMacroAndNewsDashboard } from './openMacroNewsEngine.ts';
 import { fetchLiveYahooQuote } from './paperTradeStore.ts';
@@ -1432,10 +1433,11 @@ function computeSupportResistance(
   const addWindowBounds = (len: number, tag: string, prio: number) => {
     if (bars.length < Math.min(len, 10)) return;
     const win = bars.slice(-len);
+    const priorWin = bars.slice(0, -1).slice(-len);
     const wLow = Math.min(...win.map((b) => b.low));
-    const wHigh = Math.max(...win.map((b) => b.high));
+    const wHigh = priorWin.length ? Math.max(...priorWin.map((b) => b.high)) : 0;
     const lowBar = win.find((b) => b.low === wLow);
-    const highBar = win.find((b) => b.high === wHigh);
+    const highBar = priorWin.find((b) => b.high === wHigh);
     if (wLow < closePrice * 0.997) {
       rawSupports.push({
         price: Number(wLow.toFixed(2)),
@@ -1535,7 +1537,7 @@ function computeSupportResistance(
 
   let positionStatus: BotStockAnalysis['periodicAnalysis']['supportResistance']['positionStatus'] =
     'MID_RANGE';
-  if (nearestResistance === null && closePrice >= high52W * 0.99) {
+  if (isConfirmedResistanceBreakout(bars)) {
     positionStatus = 'BREAKOUT_ABOVE_R1';
   } else if (nearestSupport === null && closePrice <= low52W * 1.005) {
     positionStatus = 'BELOW_SUPPORT';
