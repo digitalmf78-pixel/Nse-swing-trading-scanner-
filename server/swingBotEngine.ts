@@ -21,6 +21,7 @@ import { classifyMarketCap, toIstDateIso } from './liveFetcher.ts';
 import { getOpenMacroAndNewsDashboard } from './openMacroNewsEngine.ts';
 import { fetchLiveYahooQuote } from './paperTradeStore.ts';
 import { loadWatchlistSymbols } from './watchlistStore.ts';
+import { detectVcp, type VcpBar } from './vcpDetector.ts';
 
 const UA =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
@@ -1928,6 +1929,7 @@ function evaluatePhase5Accumulation(params: {
   let wyckoffSpring: boolean | null = null;
   let wyckoffSos: boolean | null = null;
   let vcpDetected: boolean | null = null;
+  let vcpStatus: BotStockAnalysis['phase5Accumulation']['vcpStatus'] = 'DATA_NOT_AVAILABLE';
   let vcpDetail = 'DATA NOT AVAILABLE';
 
   if (bars.length >= 45) {
@@ -1982,25 +1984,10 @@ function evaluatePhase5Accumulation(params: {
       }
     }
 
-    // VCP across 3 sequential 12-bar contractions
-    const seg1 = bars.slice(-39, -26);
-    const seg2 = bars.slice(-26, -13);
-    const seg3 = bars.slice(-13);
-    const rangePct = (seg: OhlcvBar[]) => {
-      const hi = Math.max(...seg.map((x) => x.high));
-      const lo = Math.min(...seg.map((x) => x.low));
-      return lo > 0 ? ((hi - lo) / lo) * 100 : 0;
-    };
-    const r1 = rangePct(seg1);
-    const r2 = rangePct(seg2);
-    const r3 = rangePct(seg3);
-    const vEarly = bars.slice(-35, -10).reduce((a, b) => a + b.volume, 0) / 25;
-    const vLate = bars.slice(-10).reduce((a, b) => a + b.volume, 0) / 10;
-    const contracting = r1 >= 7 && r2 < r1 && r3 < r2 && r3 <= r1 * 0.65 && vLate < vEarly;
-    vcpDetected = contracting;
-    vcpDetail = contracting
-      ? `Contracting ${r1.toFixed(1)}% → ${r2.toFixed(1)}% → ${r3.toFixed(1)}% (vol dry-up)`
-      : `Ranges ${r1.toFixed(1)}% → ${r2.toFixed(1)}% → ${r3.toFixed(1)}%`;
+    const vcp = detectVcp(bars as VcpBar[]);
+    vcpStatus = vcp.status;
+    vcpDetected = vcp.status === 'WATCH' || vcp.status === 'BREAKOUT_CONFIRMED';
+    vcpDetail = vcp.detail;
   }
 
   // Official NSE VWAP from latest Bhavcopy avgPrice
@@ -2243,6 +2230,7 @@ function evaluatePhase5Accumulation(params: {
     wyckoffSpring,
     wyckoffSos,
     vcpDetected,
+    vcpStatus,
     vcpDetail,
     deliveryDailyPct: summary.delivPer,
     delivery5dAvgPct: summary.avgDeliv5D,

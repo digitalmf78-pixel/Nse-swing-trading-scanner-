@@ -1190,6 +1190,7 @@ export interface BotStockAnalysis {
     wyckoffSpring: boolean | null;
     wyckoffSos: boolean | null;
     vcpDetected: boolean | null;
+    vcpStatus: 'DATA_NOT_AVAILABLE' | 'NONE' | 'WATCH' | 'BREAKOUT_CONFIRMED';
     vcpDetail: string;
     deliveryDailyPct: number | null;
     delivery5dAvgPct: number | null;
