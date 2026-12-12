@@ -1,18 +1,18 @@
 {
-  "generatedAtUtc": "2026-12-11T07:06:47.653Z",
+  "generatedAtUtc": "2026-12-12T07:04:06.561Z",
   "source": "NSE official sec_bhavdata_full daily Bhavcopy",
   "retentionPolicy": "Append-only; never overwrite a validated session; preserve at least the latest 200 expected NSE trading sessions.",
   "requiredTradingSessions": 200,
-  "asOfDate": "2026-12-10",
-  "startDate": "2026-02-18",
-  "endDate": "2026-12-10",
+  "asOfDate": "2026-12-11",
+  "startDate": "2026-02-19",
+  "endDate": "2026-12-11",
   "expectedSessions": 200,
   "availableSessions": 200,
   "missingSessions": [],
   "downloadedDates": [
-    "2026-12-10"
+    "2026-12-11"
   ],
-  "latestCachedSession": "2026-12-10",
+  "latestCachedSession": "2026-12-11",
   "status": "READY",
   "errors": []
 }
