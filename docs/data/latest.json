@@ -1,25 +1,23 @@
 {
   "historyCache": {
-    "generatedAtUtc": "2026-12-24T19:57:32.665Z",
+    "generatedAtUtc": "2026-12-25T19:48:21.753Z",
     "source": "NSE official sec_bhavdata_full daily Bhavcopy",
     "retentionPolicy": "Append-only; never overwrite a validated session; preserve at least the latest 200 expected NSE trading sessions.",
     "requiredTradingSessions": 200,
-    "asOfDate": "2026-12-24",
+    "asOfDate": "2026-12-25",
     "startDate": "2026-03-05",
     "endDate": "2026-12-24",
     "expectedSessions": 200,
     "availableSessions": 200,
     "missingSessions": [],
-    "downloadedDates": [
-      "2026-12-24"
-    ],
+    "downloadedDates": [],
     "latestCachedSession": "2026-12-24",
     "status": "READY",
     "errors": []
   },
-  "generatedAtUtc": "2026-12-24T19:57:34.297Z",
-  "lastAttemptAtUtc": "2026-12-24T19:57:32.889Z",
-  "todayIst": "2026-12-25",
+  "generatedAtUtc": "2026-12-25T19:48:23.105Z",
+  "lastAttemptAtUtc": "2026-12-25T19:48:21.807Z",
+  "todayIst": "2026-12-26",
   "checkedDates": [
     "2026-11-11",
     "2026-11-12",
@@ -53,11 +51,9 @@
     "2026-12-23",
     "2026-12-24"
   ],
-  "downloadedDates": [
-    "2026-12-24"
-  ],
+  "downloadedDates": [],
   "latestSession": "2026-12-24",
-  "latestSessionAgeDays": 1,
+  "latestSessionAgeDays": 2,
   "freshnessStatus": "FRESH",
   "sessionDates": [
     "2026-12-18",
@@ -67,7 +63,7 @@
     "2026-12-24"
   ],
   "mainBoardStatus": "VERIFIED",
-  "mainBoardMasterFetchedAtUtc": "2026-12-24T19:57:34.297Z",
+  "mainBoardMasterFetchedAtUtc": "2026-12-25T19:48:23.105Z",
   "mainBoardSource": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
   "liquidityReviewThresholdVolume": 1000,
   "liquidityRule": "Volume below 1000 shares is flagged for review only; no stock is removed by this flag.",
