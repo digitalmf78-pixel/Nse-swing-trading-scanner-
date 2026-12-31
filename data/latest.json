@@ -1,0 +1,95 @@
+{
+  "historyCache": {
+    "generatedAtUtc": "2026-12-31T20:54:53.875Z",
+    "source": "NSE official sec_bhavdata_full daily Bhavcopy",
+    "retentionPolicy": "Append-only; never overwrite a validated session; preserve at least the latest 200 expected NSE trading sessions.",
+    "requiredTradingSessions": 200,
+    "asOfDate": "2026-12-31",
+    "startDate": "2026-03-11",
+    "endDate": "2026-12-31",
+    "expectedSessions": 200,
+    "availableSessions": 199,
+    "missingSessions": [
+      "2026-12-31"
+    ],
+    "downloadedDates": [],
+    "latestCachedSession": "2026-12-30",
+    "status": "BUILDING",
+    "errors": [
+      {
+        "date": "2026-12-31",
+        "error": "NSE HTTP 403"
+      }
+    ]
+  },
+  "generatedAtUtc": "2026-12-31T20:54:54.835Z",
+  "lastAttemptAtUtc": "2026-12-31T20:54:53.910Z",
+  "todayIst": "2027-01-01",
+  "checkedDates": [
+    "2026-11-17",
+    "2026-11-18",
+    "2026-11-19",
+    "2026-11-20",
+    "2026-11-23",
+    "2026-11-25",
+    "2026-11-26",
+    "2026-11-27",
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-07",
+    "2026-12-08",
+    "2026-12-09",
+    "2026-12-10",
+    "2026-12-11",
+    "2026-12-14",
+    "2026-12-15",
+    "2026-12-16",
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24",
+    "2026-12-28",
+    "2026-12-29",
+    "2026-12-30",
+    "2026-12-31"
+  ],
+  "downloadedDates": [],
+  "latestSession": "2026-12-30",
+  "latestSessionAgeDays": 2,
+  "freshnessStatus": "FRESH",
+  "sessionDates": [
+    "2026-12-24",
+    "2026-12-28",
+    "2026-12-29",
+    "2026-12-30"
+  ],
+  "mainBoardStatus": "VERIFIED",
+  "mainBoardMasterFetchedAtUtc": "2026-12-31T20:54:48.891Z",
+  "mainBoardSource": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+  "liquidityReviewThresholdVolume": 1000,
+  "liquidityRule": "Volume below 1000 shares is flagged for review only; no stock is removed by this flag.",
+  "status": "INCOMPLETE_SESSIONS",
+  "rule": "FIRST FILTER: Across the full official NSE Main Board universe, pass if either 30-day Cycle A or Cycle B qualifies (A OR B).",
+  "requiredSessions": 5,
+  "deliveryCycle": {
+    "windowCalendarDays": 30,
+    "startDate": "2026-12-02",
+    "endDate": "2026-12-31",
+    "sessionsChecked": 20,
+    "expectedSessions": 21,
+    "missingSessions": [
+      "2026-12-31"
+    ],
+    "thresholdPct": 60,
+    "minimumPasses": 5,
+    "gate": "CYCLE_A_OR_CYCLE_B"
+  },
+  "stocks": [],
+  "lowVolumeReviewCount": 0,
+  "mainBoardUnverifiedCount": 0
+}
